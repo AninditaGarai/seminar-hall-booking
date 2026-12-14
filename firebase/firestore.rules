@@ -1,0 +1,42 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    match /seminarHalls/{hallId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /publicBookings/{bookingId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if isAdmin();
+      allow create: if
+        request.resource.data.status == "Pending" &&
+        request.resource.data.bookingId == bookingId &&
+        request.resource.data.applicantName is string &&
+        request.resource.data.email is string &&
+        request.resource.data.department is string &&
+        request.resource.data.hallId is string &&
+        request.resource.data.eventName is string &&
+        request.resource.data.bookingDate is string &&
+        request.resource.data.startTime is string &&
+        request.resource.data.endTime is string &&
+        request.resource.data.participants is number &&
+        request.resource.data.participants > 0 &&
+        request.resource.data.startTime < request.resource.data.endTime;
+      allow update, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrator Login</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="back-link" href="index.html">&larr; Back to website</a>
+    <div class="auth-icon">A</div>
+    <h1>Administrator Login</h1>
+    <p>Sign in to manage seminar hall bookings.</p>
+    <form id="loginForm">
+      <label>Email Address<input id="loginEmail" type="email" required></label>
+      <label>Password<input id="loginPassword" type="password" required></label>
+      <p class="form-message" id="loginMessage"></p>
+      <button class="btn btn-primary full" type="submit">Login</button>
+    </form>
+  </main>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

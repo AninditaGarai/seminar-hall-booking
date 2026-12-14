@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check Booking Status</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html"><span class="brand-logo">C</span><span><strong>College Seminar Hall</strong><small>Booking System</small></span></a>
+  </header>
+  <main class="status-page">
+    <div class="status-card">
+      <p class="eyebrow">Booking lookup</p>
+      <h1>Check Your Booking Status</h1>
+      <form id="statusForm" class="status-form">
+        <label>Booking ID<input id="statusBookingId" required placeholder="e.g. SH-2026-12345"></label>
+        <label>Email Address<input id="statusEmail" type="email" required></label>
+        <button class="btn btn-primary" type="submit">Check Status</button>
+      </form>
+      <p class="form-message" id="statusMessage"></p>
+      <div id="statusResult"></div>
+    </div>
+  </main>
+  <script type="module" src="js/status.js"></script>
+</body>
+</html>

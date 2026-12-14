@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>College Seminar Hall Booking System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="College home">
+      <span class="brand-logo">C</span>
+      <span><strong>College Seminar Hall</strong><small>Booking System</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">Menu</button>
+    <nav class="nav-links" id="navLinks">
+      <a class="active" href="index.html">Home</a>
+      <a href="#seminar-halls">Seminar Halls</a>
+      <a href="#booking-calendar">Booking Calendar</a>
+      <a href="booking-status.html">Check Booking Status</a>
+      <a class="nav-admin" href="login.html">Admin Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Plan • Reserve • Celebrate</p>
+        <h1>College Seminar Hall Booking System</h1>
+        <p>Check seminar hall availability and book your space for college events.</p>
+        <a class="btn btn-primary" href="#seminar-halls">Explore Seminar Halls</a>
+      </div>
+    </section>
+
+    <section class="section" id="seminar-halls">
+      <div class="section-heading">
+        <div><p class="eyebrow">Campus spaces</p><h2>Seminar Halls</h2></div>
+      </div>
+      <div class="hall-grid" id="hallGrid">
+        <p class="loading">Loading seminar halls...</p>
+      </div>
+    </section>
+
+    <section class="section calendar-section" id="booking-calendar">
+      <div class="section-heading">
+        <div><p class="eyebrow">Schedule</p><h2>Booking Calendar</h2></div>
+      </div>
+      <div id="calendarApp"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="bookingModal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="closeBookingModal" aria-label="Close">&times;</button>
+      <h2>Request a Seminar Hall</h2>
+      <form id="bookingForm">
+        <div class="form-grid">
+          <label>Applicant Name *<input name="applicantName" required></label>
+          <label>Email Address *<input name="email" type="email" required></label>
+          <label>Department *<input name="department" required></label>
+          <label>Seminar Hall *
+            <select name="hallId" id="bookingHallId" required></select>
+          </label>
+          <label>Event Name *<input name="eventName" required></label>
+          <label class="wide">Event Description *<textarea name="eventDescription" required></textarea></label>
+          <label>Booking Date *<input name="bookingDate" type="date" id="bookingDate" required></label>
+          <label>Start Time *<input name="startTime" type="time" id="startTime" required></label>
+          <label>End Time *<input name="endTime" type="time" id="endTime" required></label>
+          <label>Number of Participants *<input name="participants" type="number" min="1" required></label>
+          <label class="wide">Purpose of Booking *<textarea name="purpose" required></textarea></label>
+        </div>
+        <p class="form-message" id="bookingFormMessage"></p>
+        <button class="btn btn-primary" type="submit">Submit Booking Request</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>College Seminar Hall Booking Management System</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

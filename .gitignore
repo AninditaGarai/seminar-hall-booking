@@ -1,0 +1,12 @@
+# Firebase Functions dependencies and local Firebase tooling state
+firebase/node_modules/
+.firebase/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*service-account*.json
+*credentials*.json
+*.pem
+*.key
